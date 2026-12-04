@@ -103,3 +103,16 @@ html:not(.dark) .menu.sb nav.sb-nav .sb-sub a{color:#33484d;font-size:15px}
 .hero{align-items:center}
 .hero .in{padding:130px 0 200px}
 @media (max-width:860px){.hero{align-items:flex-start}.hero .in{padding:120px 0 150px}}
+/* menú de compu en una sola fila (4 dic) */
+.nav .in{grid-template-columns:auto 1fr}
+.nav .brand{justify-self:start}
+.nlk{display:flex;gap:2px;align-items:center;margin-right:10px}
+.nlk a{text-decoration:none;font:600 15px var(--body);padding:10px 13px;border-radius:999px;position:relative;color:inherit;white-space:nowrap}
+.nlk a:hover{background:rgba(255,255,255,.16)}
+.nav.solid .nlk a:hover,.nav.light .nlk a:hover{background:rgba(11,46,54,.08)}
+.nlk a[aria-current=page]{background:rgba(242,205,130,.35)}
+.nav.glass .nlk a{text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.nav .mega{display:none!important}
+@media (min-width:1101px){.nav .tog,.nav .menu-b{display:none!important}}
+@media (max-width:1100px){.nlk{display:none}}
+a.back{display:none!important}
