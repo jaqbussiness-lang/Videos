@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Casa Clave · Panel inmobiliario</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f8fafc;--a:#1e3a5f;--a2:#c8a15a;--ok:#059669;--warn:#b45309;--bad:#b91c1c}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#0b1220;min-height:100vh;font-size:14px}
+.wrap{display:flex;gap:56px;align-items:center;justify-content:center;min-height:100vh;padding:30px}
+.side{max-width:340px;color:#cbd5e1}.side h1{color:#fff;font-size:32px;line-height:1.15;margin-bottom:12px;font-weight:700}.side h1 span{color:var(--a2)}.side p{line-height:1.6;color:#94a3b8}
+.phone{width:390px;height:844px;border-radius:44px;background:#000;padding:11px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+@media(max-width:860px){.wrap{padding:0;display:block}.side{display:none}.phone{width:100%;height:100dvh;border-radius:0;padding:0}.scr{border-radius:0}}
+body.shot .wrap{padding:0;display:block}body.shot .side{display:none}body.shot .phone{border-radius:0;padding:0;box-shadow:none}body.shot .scr{border-radius:0}
+.top{background:var(--a);color:#fff;padding:16px 18px 14px}
+.top .r{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}.mk{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--a2);display:grid;place-items:center;color:var(--a2);font-weight:700;font-size:13px;letter-spacing:.5px}
+.brand b{font-size:15px;font-weight:600;display:block}.brand small{font-size:11.5px;color:#94a3b8}
+.av{width:32px;height:32px;border-radius:99px;background:#334155;display:grid;place-items:center;font-size:12px;font-weight:600}
+.ttl{font-size:21px;font-weight:700;margin-top:14px;letter-spacing:-.3px}.ttl small{display:block;font-size:12px;font-weight:400;color:#94a3b8;margin-top:2px}
+.body{flex:1;overflow-y:auto;padding:14px 14px 84px;scrollbar-width:none}.body::-webkit-scrollbar{display:none}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.k{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}.k small{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:600}.k b{display:block;font-size:22px;font-weight:700;margin:4px 0 2px;letter-spacing:-.4px}.k em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--ok)}.k em.n{color:var(--bad)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 8px}.sec h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#334155}.sec a{font-size:12px;color:var(--a);font-weight:600}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.row .m{flex:1;min-width:0}.row b{font-size:14px;font-weight:600;display:block}.row small{font-size:12px;color:var(--mut)}
+.ic{width:36px;height:36px;border-radius:9px;background:#f1f5f9;display:grid;place-items:center;flex:none;color:var(--a)}
+.ic svg,.nav svg,.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pill{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.p-ok{background:#ecfdf5;color:var(--ok)}.p-w{background:#fffbeb;color:var(--warn)}.p-b{background:#fef2f2;color:var(--bad)}.p-i{background:#eff6ff;color:#1d4ed8}.p-g{background:#f1f5f9;color:#475569}
+.act{font-size:12px;font-weight:600;color:#fff;background:var(--a);border:0;border-radius:7px;padding:7px 11px;cursor:pointer;font-family:inherit}
+.act.o{background:#fff;color:var(--a);border:1px solid var(--line)}
+.th{width:64px;height:52px;border-radius:8px;flex:none;position:relative;overflow:hidden}
+.th:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.25))}
+.seg{display:flex;background:#e2e8f0;border-radius:9px;padding:3px;margin-bottom:12px}.seg span{flex:1;text-align:center;font-size:12px;font-weight:600;padding:7px 2px;border-radius:7px;color:#475569;cursor:pointer}.seg span.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.meta{display:flex;gap:10px;margin-top:4px;font-size:11.5px;color:var(--mut)}.meta i{font-style:normal;font-weight:600;color:#334155}
+.alert{display:flex;gap:10px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:11px;font-size:12.5px;line-height:1.45;color:#78350f;margin-bottom:10px}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}.pipe div{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 6px;text-align:center}.pipe b{display:block;font-size:18px}.pipe small{font-size:10.5px;color:var(--mut);font-weight:600;text-transform:uppercase}.pipe div.on{border-color:var(--a);box-shadow:inset 0 -3px 0 var(--a)}
+.ini{width:36px;height:36px;border-radius:99px;background:#e0e7ff;color:#3730a3;display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.val{font-weight:700;font-size:13px;text-align:right}.val small{display:block;font-weight:500}
+.tl{position:relative;padding-left:18px}.tl:before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ev{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:8px}.ev:before{content:'';position:absolute;left:-17px;top:15px;width:10px;height:10px;border-radius:99px;background:#fff;border:2px solid #94a3b8}.ev.now{border-color:var(--a)}.ev.now:before{border-color:var(--a);background:var(--a)}.ev.done{opacity:.6}
+.ev .h{font-size:11.5px;font-weight:700;color:var(--a)}.ev b{display:block;font-size:14px;margin:2px 0}.ev small{color:var(--mut);font-size:12px}
+.days{display:flex;gap:6px;margin-bottom:12px}.days span{flex:1;text-align:center;background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 0;font-size:11px;color:var(--mut);font-weight:600;cursor:pointer}.days span b{display:block;font-size:16px;color:var(--ink)}.days span.on{background:var(--a);border-color:var(--a);color:#cbd5e1}.days span.on b{color:#fff}
+.chart{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}.chart h4{font-size:12.5px;font-weight:600;color:#334155;margin-bottom:12px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:110px}.bars div{flex:1;text-align:center}.bars i{display:block;background:var(--a);border-radius:4px 4px 0 0}.bars i.g{background:var(--a2)}.bars small{font-size:10.5px;color:var(--mut)}
+.nav{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:8px 4px 14px}
+.nav div{flex:1;text-align:center;font-size:10.5px;font-weight:600;color:#94a3b8;cursor:pointer}.nav div svg{display:block;margin:0 auto 3px;width:21px;height:21px}.nav div.on{color:var(--a)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;background:var(--a);color:#fff;font:inherit;font-weight:600;padding:12px;border-radius:10px;cursor:pointer;margin-top:4px}
+.toast{position:absolute;left:16px;right:16px;bottom:88px;background:var(--ink);color:#fff;font-size:13px;padding:12px 14px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}.toast.on{opacity:1;transform:none}
+.mo{position:absolute;inset:0;background:rgba(15,23,42,.5);display:none;align-items:flex-end;z-index:20}.mo.on{display:flex}.sh{background:var(--bg);width:100%;max-height:88%;overflow-y:auto;border-radius:18px 18px 0 0;padding:16px 14px 22px}
+.gr{width:40px;height:4px;border-radius:9px;background:#cbd5e1;margin:0 auto 12px}
+.hero{height:150px;border-radius:10px;margin-bottom:12px;position:relative;overflow:hidden}.hero span{position:absolute;left:10px;bottom:10px;background:rgba(15,23,42,.75);color:#fff;font-size:11px;font-weight:600;padding:5px 9px;border-radius:6px}
+.kv{display:flex;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}.kv span{color:var(--mut)}.kv:last-child{border:0}
+</style></head><body>
+<div class="wrap"><div class="side"><h1>Panel para su <span>inmobiliaria</span></h1><p>Muestra de Ceiba Studio con datos de ejemplo. Propiedades, interesados, visitas y comisiones de todo el equipo, en el celular.</p></div>
+<div class="phone"><div class="scr">
+<div class="top"><div class="r"><div class="brand"><div class="mk">CC</div><div><b>Casa Clave</b><small>Bienes raíces</small></div></div><div class="av">LM</div></div><div class="ttl" id="ttl"></div></div>
+<div class="body" id="body"></div><div class="nav" id="nav"></div>
+<div class="mo" id="mo" onclick="if(event.target==this)this.classList.remove('on')"><div class="sh" id="sh"></div></div>
+<div class="toast" id="toast"></div></div></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const I={home:'<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>',grid:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',users:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.9.8 3.1 2.6 3.5 5.2"/></svg>',cal:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',chart:'<svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',phone:'<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',msg:'<svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',cube:'<svg viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg>'};
+const P=[['Casa Los Robles','San Ramón · 3 hab · 250 m²','$165.000',18,142,'3D','p-i','#7c9a7e,#3f5d4a'],['Casa en Grecia','Grecia · 3 hab · jardín','$185.000',6,96,'3 interesados','p-ok','#b08d6a,#5c4433'],['Apartamento Escazú','Escazú · 2 hab · alquiler','$1.200/mes',25,211,'Alquiler','p-g','#8aa0b8,#3b4f66'],['Casa Atenas','Atenas · 4 hab · piscina','$230.000',64,88,'Rebajada $10k','p-w','#c2a878,#6b5a3a'],['Lote Palmares','Palmares · 1.200 m²','$48.000',120,31,'Sin visitas','p-b','#9bb07a,#4d5e35']];
+const th=c=>`<div class="th" style="background:linear-gradient(135deg,${c})"></div>`;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),2000)}
+function prop(i){const p=P[i];$('#sh').innerHTML=`<div class="gr"></div><div class="hero" style="background:linear-gradient(135deg,${p[7]})"><span>${p[5]}</span></div><b style="font-size:18px">${p[0]}</b><div style="color:var(--mut);margin:2px 0 12px">${p[1]}</div>
+<div class="kpis"><div class="k"><small>Precio</small><b>${p[2]}</b></div><div class="k"><small>Publicada</small><b>${p[3]} días</b></div><div class="k"><small>Vistas</small><b>${p[4]}</b></div><div class="k"><small>Interesados</small><b>${i==1?3:i==4?0:2}</b></div></div>
+<div class="card"><div class="kv"><span>Agente</span><b>Laura Méndez</b></div><div class="kv"><span>Última visita</span><b>${i==4?'Ninguna':'Ayer, 3:00 pm'}</b></div><div class="kv"><span>Recorrido 3D</span><b>${i==0?'Activo':'No tiene'}</b></div></div>
+<button class="btn" onclick="toast('Enlace copiado para compartir')">${I.msg} Compartir por WhatsApp</button>`;$('#mo').classList.add('on')}
+const V={
+hoy:['Buenos días, Laura','Viernes 18 de diciembre',()=>`<div class="kpis"><div class="k"><small>Interesados nuevos</small><b>3</b><em>+1 vs ayer</em></div><div class="k"><small>Visitas hoy</small><b>4</b><em>2 confirmadas</em></div><div class="k"><small>Propiedades activas</small><b>27</b><em>5 en alquiler</em></div><div class="k"><small>En negociación</small><b>$612k</b><em>3 ofertas</em></div></div>
+<div class="sec"><h3>Pendientes de hoy</h3><a>Ver todo</a></div><div class="card">
+<div class="row"><div class="ic">${I.phone}</div><div class="m"><b>Llamar a Mariana Rojas</b><small>Vio Casa en Grecia 3 veces esta semana</small></div><button class="act" onclick="toast('Llamando a Mariana…')">Llamar</button></div>
+<div class="row"><div class="ic">${I.msg}</div><div class="m"><b>Seguimiento a Carlos Mora</b><small>Sin respuesta hace 4 días</small></div><button class="act o" onclick="toast('Mensaje listo en WhatsApp')">Escribir</button></div>
+<div class="row"><div class="ic">${I.clock}</div><div class="m"><b>Lote Palmares: 120 días</b><small>Sugerido: revisar precio o agregar 3D</small></div><span class="pill p-w">Revisar</span></div></div>
+<div class="sec"><h3>Próxima visita</h3></div><div class="card"><div class="row">${th(P[1][7])}<div class="m"><b>10:00 · Casa en Grecia</b><small>Mariana Rojas · presupuesto $200k</small></div><span class="pill p-ok">Confirmada</span></div></div>`],
+prop:['Propiedades','27 activas · 22 venta · 5 alquiler',()=>`<div class="seg"><span class="on">Todas</span><span>Venta</span><span>Alquiler</span><span>+90 días</span></div>
+<div class="alert">${I.clock.replace('<svg','<svg style="width:18px;height:18px;flex:none;stroke:#b45309;fill:none;stroke-width:1.8"')}<div><b>2 propiedades</b> llevan más de 90 días publicadas sin cerrar. Revise precio o agrégueles recorrido 3D.</div></div>
+<div class="card">${P.map((p,i)=>`<div class="row" onclick="prop(${i})" style="cursor:pointer">${th(p[7])}<div class="m"><b>${p[0]}</b><small>${p[1]}</small><div class="meta"><span><i>${p[2]}</i></span><span>${p[3]} días</span><span>${p[4]} vistas</span></div></div><span class="pill ${p[6]}">${p[5]}</span></div>`).join('')}</div>
+<button class="btn" onclick="toast('Propiedad nueva creada')">${I.plus} Agregar propiedad</button>`],
+int:['Interesados','Pipeline de ventas',()=>`<div class="pipe"><div class="on"><b>3</b><small>Nuevos</small></div><div><b>4</b><small>Visita</small></div><div><b>2</b><small>Oferta</small></div><div><b>1</b><small>Cerrado</small></div></div>
+<div class="card">${[['MR','Mariana Rojas','Casa en Grecia','$200k','p-i','Visita'],['CM','Carlos Mora','Apartamento Escazú','$1.200','p-g','Nuevo'],['FU','Familia Ulate','Casa Los Robles','$158k','p-w','Oferta'],['JS','José Solano','Casa Atenas','$220k','p-i','Visita'],['AS','Andrea Solís','Lote Palmares','$46k','p-ok','Cerrado']].map(x=>`<div class="row"><div class="ini">${x[0]}</div><div class="m"><b>${x[1]}</b><small>${x[2]}</small></div><div class="val">${x[3]}<small><span class="pill ${x[4]}">${x[5]}</span></small></div></div>`).join('')}</div>`],
+ag:['Agenda','Visitas y llamadas',()=>`<div class="days">${[['Vie','18'],['Sáb','19'],['Lun','21'],['Mar','22'],['Mié','23']].map((d,i)=>`<span class="${i?'':'on'}">${d[0]}<b>${d[1]}</b></span>`).join('')}</div><div class="tl">
+<div class="ev done"><div class="h">9:00</div><b>Casa Los Robles</b><small>Familia Ulate · segunda visita</small></div>
+<div class="ev now"><div class="h">10:00 · Ahora</div><b>Casa en Grecia</b><small>Mariana Rojas · presencial</small></div>
+<div class="ev"><div class="h">2:00 pm</div><b>Apartamento Escazú</b><small>Carlos Mora · videollamada</small></div>
+<div class="ev"><div class="h">4:00 pm</div><b>Lote Palmares</b><small>Nuevo interesado · presencial</small></div></div>
+<button class="btn" onclick="toast('Visita agendada')">${I.plus} Agendar visita</button>`],
+com:['Comisiones','Año 2026',()=>`<div class="kpis"><div class="k"><small>Vendido</small><b>$1,24M</b><em>9 propiedades</em></div><div class="k"><small>Comisiones</small><b>$37.200</b><em>+18 % vs 2025</em></div><div class="k"><small>Por cobrar</small><b>$4.950</b><em class="n">2 cierres</em></div><div class="k"><small>Días para vender</small><b>64</b><em>promedio</em></div></div>
+<div class="chart"><h4>Cierres por mes</h4><div class="bars">${[['Jul',1],['Ago',2],['Sep',1],['Oct',2],['Nov',1],['Dic',2]].map((m,i)=>`<div><i class="${i==5?'g':''}" style="height:${m[1]*42}px"></i><small>${m[0]}</small></div>`).join('')}</div></div>
+<div class="sec"><h3>Por agente</h3></div><div class="card">${[['LM','Laura Méndez','5 cierres','$21.400'],['DV','Daniel Vargas','3 cierres','$11.300'],['PC','Paula Castro','1 cierre','$4.500']].map(x=>`<div class="row"><div class="ini">${x[0]}</div><div class="m"><b>${x[1]}</b><small>${x[2]}</small></div><div class="val">${x[3]}</div></div>`).join('')}</div>`]};
+const NAV=[['hoy','home','Inicio'],['prop','grid','Propiedades'],['int','users','Interesados'],['ag','cal','Agenda'],['com','chart','Comisiones']];let cur='hoy';
+function go(k){cur=k;const v=V[k];$('#ttl').innerHTML=v[0]+'<small>'+v[1]+'</small>';$('#body').innerHTML=v[2]();$('#body').scrollTop=0;$('#nav').innerHTML=NAV.map(n=>`<div class="${n[0]==k?'on':''}" onclick="go('${n[0]}')">${I[n[1]]}${n[2]}</div>`).join('')}
+go('hoy');
+</script></body></html>
