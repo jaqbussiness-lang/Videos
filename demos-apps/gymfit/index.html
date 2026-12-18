@@ -88,6 +88,7 @@ h3{font-size:15px;font-weight:700;margin:20px 0 10px;color:var(--mu);letter-spac
 .ck{display:flex;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--ln);cursor:pointer;font-size:14px}
 .ck:last-child{border:0}.ck .bx{width:22px;height:22px;border-radius:6px;border:1.5px solid #4a4a52;display:grid;place-items:center;color:#fff;flex:none}
 .ck .bx svg{width:14px;height:14px;stroke-width:3;opacity:0}
+.ck span{flex:1}.pv{flex:none;display:flex;align-items:center;gap:5px;background:rgba(225,29,46,.12);color:#ff4d5c;border:1px solid rgba(225,29,46,.35);border-radius:999px;padding:6px 10px;font:600 12px Inter,sans-serif;cursor:pointer}.pv svg{width:12px;height:12px;fill:currentColor;stroke:none}.vbox{background:#141418;border:1px solid var(--ln);border-radius:14px;margin:12px 0;position:relative}.vbox svg{display:block;width:100%;height:auto}.vlive{position:absolute;top:10px;left:12px;font:700 11px Inter,sans-serif;letter-spacing:.08em;color:#ff4d5c}.tips{margin:6px 0 12px;padding-left:18px;color:var(--mu);font-size:14px;line-height:1.55}
 .ck.on .bx{background:var(--a);border-color:var(--a)}.ck.on .bx svg{opacity:1}.ck.on span{text-decoration:line-through;color:var(--mu)}
 .note{background:var(--s1);border:1px solid var(--ln);border-left:3px solid var(--a);border-radius:10px;padding:12px 14px;font-size:13px;color:#d4d4d8;margin-bottom:10px;line-height:1.5;display:flex;gap:10px}
 .note svg{color:var(--a);margin-top:1px}
@@ -140,7 +141,7 @@ c:{notes:['Su mensualidad vence en 3 días','Reto de diciembre: le faltan 4 visi
   {t:'list',items:[{i:'flame',n:'Funcional',d:'6:00 pm · Coach Dani',r:'4 cupos',tag:'Quedan pocos',tc:'wa',b:'Reservar',bd:'Reservado'},{i:'bike',n:'Spinning',d:'7:00 pm · Coach Luis',r:'10 cupos',b:'Reservar',bd:'Reservado'}]},
   {t:'hero',bd:'Reto del mes',title:'20 visitas en diciembre',sub:'Lleva 16. Si lo completa, gana una camiseta oficial.',pct:80,cta:'Ver mis puntos',go:4,i:'trophy'}]},
  {i:'cal',n:'Clases',title:'Reservar clase',w:[{t:'book',hours:['5:30','6:00','7:00','8:00','12:00','5:00','6:00','7:00'],full:[1,6],services:['Funcional','Spinning','Zumba','Crossfit','Yoga'],ok:'Cupo reservado. Si no puede venir, cancele y se lo damos a otro'}]},
- {i:'dumb',n:'Rutina',title:'Rutina de hoy',w:[{t:'note',i:'dumb',x:'Día 3 · <b>Pierna y glúteo</b> · armada por Coach Dani'},{t:'check',title:'Ejercicios',items:['Sentadilla 4×12 · 60 kg','Prensa 4×15 · 120 kg','Zancadas 3×12 por pierna','Peso muerto rumano 4×10','Elevación de talones 4×20'],done:2},{t:'bars',title:'Mi peso',u:'kg',data:[['Jul',84],['Ago',82.6],['Sep',81.5],['Oct',80.2],['Nov',79.6],['Dic',78.4]]},{t:'btn',x:'Terminé mi rutina',ok:'Bien hecho. +20 puntos por entrenar hoy'}]},
+ {i:'dumb',n:'Rutina',title:'Rutina de hoy',w:[{t:'note',i:'dumb',x:'Día 3 · <b>Pierna y glúteo</b> · armada por Coach Dani'},{t:'check',title:'Ejercicios',items:['Sentadilla 4×12 · 60 kg','Prensa 4×15 · 120 kg','Zancadas 3×12 por pierna','Peso muerto rumano 4×10','Elevación de talones 4×20'],done:2,vid:1},{t:'bars',title:'Mi peso',u:'kg',data:[['Jul',84],['Ago',82.6],['Sep',81.5],['Oct',80.2],['Nov',79.6],['Dic',78.4]]},{t:'btn',x:'Terminé mi rutina',ok:'Bien hecho. +20 puntos por entrenar hoy'}]},
  {i:'card',n:'Pagos',title:'Mensualidad',w:[{t:'stats',items:[{n:'Plan',v:'Mensual',s:BRAND.price,m:1},{n:'Vence',v:'21 dic',s:'en 3 días',m:1}]},{t:'rows',items:[['Noviembre','Pagado'],['Octubre','Pagado'],['Septiembre','Pagado']]},{t:'btn',x:'Pagar con SINPE Móvil',ok:'Le mandamos los datos de SINPE por WhatsApp. Al pagar se marca solo.'},{t:'note',i:'gift',x:'Pague 3 meses por adelantado y le regalamos una semana extra.'}]},
  {i:'star',n:'Puntos',title:BRAND.club,w:[{t:'points',level:'Nivel Oro',goal:'Le faltan 360 puntos para Diamante',pct:64,rewards:[{i:'cup',n:'Batido de proteína',c:300},{i:'ticket',n:'Pase gratis para un amigo',c:500},{i:'shirt',n:'Camiseta oficial',c:800},{i:'cal',n:'Una semana gratis',c:1200}]}]}]},
 n:{notes:['Kevin R. no viene hace 15 días','4 mensualidades vencen hoy','Funcional 6:00 pm casi llena (16/20)'],
@@ -161,6 +162,36 @@ $('#sl').innerHTML=[['cal','<b>Clases con cupo</b> y lista de espera'],['dumb','
 let M='c',T=0,notif=0,pts=640,dip=null;
 function toast(t,i){const el=$('#toast');el.innerHTML=I(i||'check')+'<span>'+t+'</span>';el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
 function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(.06,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.3);o.start();o.stop(a.currentTime+.3)}catch(e){}}
+
+const BASE={h:[100,38],n:[100,55],p:[100,105],k1:[102,142],a1:[100,178],t1:[116,178],k2:[102,142],a2:[100,178],t2:[116,178],e:[100,80],w:[100,105]};
+const XP=o=>Object.assign({},BASE,o);
+const up=o=>{const r={};for(const k in o)r[k]=k[0]=='t'?o[k]:[o[k][0],o[k][1]-10];return r};
+const EX=[
+{n:'Sentadilla',m:'Cuádriceps y glúteo',s:'4 series × 12 · 60 kg · descanso 90 s',g:'back',A:XP({e:[88,62],w:[98,55]}),B:XP({h:[106,72],n:[100,86],p:[72,130],k1:[108,140],k2:[108,140],e:[88,92],w:[98,86]}),tips:['Pies al ancho de hombros, puntas un poco hacia afuera','Baje como si se sentara en una silla, pecho arriba','Rodillas en la línea de los pies, sin cerrarlas','Empuje con todo el pie para subir']},
+{n:'Prensa',m:'Cuádriceps y glúteo',s:'4 series × 15 · 120 kg · descanso 90 s',g:'plat',seat:1,A:XP({h:[38,96],n:[48,108],p:[80,145],k1:[92,110],k2:[92,110],a1:[125,105],a2:[125,105],t1:[132,92],t2:[132,92],e:[66,132],w:[84,150]}),B:XP({h:[38,96],n:[48,108],p:[80,145],k1:[110,125],k2:[110,125],a1:[140,105],a2:[140,105],t1:[147,92],t2:[147,92],e:[66,132],w:[84,150]}),tips:['Espalda y cadera pegadas al asiento','Baje hasta que las rodillas lleguen cerca del pecho','No trabe las rodillas al estirar','Suba controlado, sin rebotar']},
+{n:'Zancadas',m:'Glúteo y pierna',s:'3 series × 12 por pierna · descanso 60 s',g:'db',A:XP({}),B:XP({h:[98,63],n:[98,80],p:[98,130],k1:[130,138],a1:[132,178],t1:[148,178],k2:[84,168],a2:[58,170],t2:[70,178],e:[98,107],w:[98,132]}),tips:['Paso largo hacia adelante, tronco recto','La rodilla de atrás casi toca el piso','La rodilla de adelante no pasa la punta del pie','Empuje con el talón de adelante para volver']},
+{n:'Peso muerto rumano',m:'Isquiotibiales y glúteo',s:'4 series × 10 · descanso 90 s',g:'bar',A:XP({e:[102,80],w:[104,104]}),B:XP({h:[143,74],n:[128,80],p:[82,104],k1:[104,140],k2:[104,140],e:[124,105],w:[120,130]}),tips:['Rodillas apenas flexionadas todo el tiempo','Lleve la cadera hacia atrás, espalda recta','La barra baja pegada a las piernas','Apriete glúteos al subir']},
+{n:'Elevación de talones',m:'Pantorrillas',s:'4 series × 20 · descanso 45 s',g:'db',A:XP({}),B:XP(up(XP({}))),tips:['Suba lo más alto que pueda en la punta de los pies','Aguante 1 segundo arriba','Baje lento hasta estirar','Si quiere más reto, hágalo en un escalón']}
+];
+function exSVG(J,ex){const L=(a,b,w)=>'<line x1="'+J[a][0]+'" y1="'+J[a][1]+'" x2="'+J[b][0]+'" y2="'+J[b][1]+'" stroke-width="'+(w||7)+'"/>';
+
+let o='<line x1="10" y1="181" x2="190" y2="181" stroke="#2a2a31" stroke-width="2"/>';
+if(ex.seat)o+='<path d="M28 92 L62 160 L100 160" stroke="#2a2a31" stroke-width="8" fill="none" stroke-linecap="round"/>';
+o+='<g stroke="#8a8a94" stroke-linecap="round" opacity=".55">'+L('p','k2')+L('k2','a2')+L('a2','t2',5)+'</g>';
+o+='<g stroke="#f2f2f4" stroke-linecap="round" stroke-linejoin="round">'+L('n','p',9)+L('p','k1')+L('k1','a1')+L('a1','t1',5)+L('n','e',6)+L('e','w',6)+'</g>';
+o+='<circle cx="'+J.h[0]+'" cy="'+J.h[1]+'" r="11" fill="#f2f2f4"/>';
+const w=J.w,a=J.a1,t=J.t1,b=J.n;
+if(ex.g=='back')o+='<circle cx="'+(b[0]-6)+'" cy="'+(b[1]+5)+'" r="14" fill="#141418" stroke="#e11d2e" stroke-width="7"/>';
+if(ex.g=='bar')o+='<circle cx="'+w[0]+'" cy="'+w[1]+'" r="17" fill="none" stroke="#e11d2e" stroke-width="7"/>';
+if(ex.g=='db')o+='<rect x="'+(w[0]-10)+'" y="'+(w[1]-4)+'" width="20" height="8" rx="3" fill="#e11d2e"/>';
+if(ex.g=='plat')o+='<line x1="'+(a[0]+12)+'" y1="'+(a[1]+16)+'" x2="'+(t[0]+8)+'" y2="'+(t[1]-14)+'" stroke="#e11d2e" stroke-width="7" stroke-linecap="round"/>';
+return o}
+let exRAF=0;
+function showEx(i){const ex=EX[i];cancelAnimationFrame(exRAF);
+sheet('<h4 class="cd">'+ex.n+'</h4><p style="color:var(--mu);font-size:13px">'+ex.m+' · '+ex.s+'</p><div class="vbox"><span class="vlive">DEMOSTRACIÓN</span><svg viewBox="0 0 200 190" id="exsv"></svg></div><ol class="tips">'+ex.tips.map(x=>'<li>'+x+'</li>').join('')+'</ol><a class="btn full" style="margin-bottom:8px;text-align:center;text-decoration:none;display:block" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(ex.n+' técnica correcta')+'">Ver videos en YouTube</a>'+close);
+const t0=performance.now();const loop=now=>{const el=document.getElementById('exsv');if(!el||!$('#sheet').classList.contains('on'))return;
+const k=(1-Math.cos((now-t0)/2600*2*Math.PI))/2,J={};for(const j in ex.A)J[j]=[ex.A[j][0]+(ex.B[j][0]-ex.A[j][0])*k,ex.A[j][1]+(ex.B[j][1]-ex.A[j][1])*k];
+el.innerHTML=exSVG(J,ex);exRAF=requestAnimationFrame(loop)};exRAF=requestAnimationFrame(loop)}
 function sheet(h){$('#sin').innerHTML=h;$('#sheet').classList.add('on')}
 const close='<button class="btn full gh" onclick="document.getElementById(\'sheet\').classList.remove(\'on\')">Cerrar</button>';
 $('#sheet').onclick=e=>{if(e.target.id=='sheet')$('#sheet').classList.remove('on')};
@@ -180,7 +211,7 @@ function W(w){switch(w.t){
  case'points':return '<div class="mem"><div class="k">'+w.level+'</div><div class="n cd" style="font-size:44px;margin:2px 0"><span id="pts">'+pts+'</span> <span style="font-size:18px;color:var(--mu)">pts</span></div><div style="font-size:13px;color:#a1a1aa">'+w.goal+'</div><div class="pbar" style="background:#2a2a30"><i style="width:'+w.pct+'%;background:var(--a)"></i></div></div><div class="note">'+I('qr',18)+'<span>Muestre su QR al entrar y gane puntos en cada visita. Canjéelos por premios.</span></div><h3 class="cd">Premios</h3>'+w.rewards.map(r=>'<div class="li"><div class="ic">'+I(r.i)+'</div><div class="mid"><b>'+r.n+'</b><small>'+r.c+' puntos</small></div><button class="btn sm gh" data-redeem="'+r.c+'" data-n="'+r.n+'">Canjear</button></div>').join('');
  case'stats':return '<div class="stats">'+w.items.map(x=>'<div class="st"><small>'+x.n+'</small><b>'+x.v+'</b>'+(x.s?'<em'+(x.m?' class="m"':'')+'>'+x.s+'</em>':'')+'</div>').join('')+'</div>';
  case'bars':{const mx=Math.max(...w.data.map(x=>x[1]));return '<div class="card"><div class="ct">'+w.title+(w.u?'<span>'+w.u+'</span>':'')+'</div><div class="bars">'+w.data.map(x=>'<div><i style="height:'+Math.round(x[1]/mx*100)+'%"></i><small>'+x[0]+'</small></div>').join('')+'</div></div>'}
- case'check':return '<div class="card"><div class="ct">'+w.title+'<span>'+w.done+' de '+w.items.length+'</span></div>'+w.items.map((x,i)=>'<div class="ck'+(i<w.done?' on':'')+'" data-ck><div class="bx">'+I('check')+'</div><span>'+x+'</span></div>').join('')+'</div>';
+ case'check':return '<div class="card"><div class="ct">'+w.title+'<span>'+w.done+' de '+w.items.length+'</span></div>'+w.items.map((x,i)=>'<div class="ck'+(i<w.done?' on':'')+'" data-ck><div class="bx">'+I('check')+'</div><span>'+x+'</span>'+(w.vid?'<button class="pv" data-vid="'+i+'"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>Video</button>':'')+'</div>').join('')+'</div>';
  case'chat':return '<div class="chat">'+w.items.map(m=>'<div class="msg">'+m[0]+'<small>'+m[1]+'</small></div>').join('')+'</div>';
  case'btn':return '<button class="btn full" data-toast="'+w.ok+'">'+w.x+'</button>';
  case'rows':return '<div class="card" style="padding:4px 14px">'+w.items.map(x=>'<div class="row2"><span>'+x[0]+'</span><b class="okc">'+I('check')+x[1]+'</b></div>').join('')+'</div>';
@@ -200,6 +231,7 @@ function bind(){
  A('[data-book]',e=>e.onclick=()=>{const h=document.querySelector('.hr.on');if(!h)return toast('Elija una hora','clock');toast(e.dataset.book+' ('+h.textContent+')','cal')});
  A('[data-act]',e=>e.onclick=()=>{e.innerHTML=I('check',14)+e.dataset.done;e.classList.add('gh');e.onclick=null;toast(e.dataset.done)});
  A('[data-ck]',e=>e.onclick=()=>e.classList.toggle('on'));
+ A('[data-vid]',e=>e.onclick=ev=>{ev.stopPropagation();showEx(+e.dataset.vid)});
  A('[data-redeem]',e=>e.onclick=()=>{const c=+e.dataset.redeem;if(pts<c)return toast('Le faltan '+(c-pts)+' puntos para '+e.dataset.n,'star');pts-=c;$('#pts').textContent=pts;sheet('<h4 class="cd">'+e.dataset.n+'</h4><p style="color:var(--mu);font-size:14px">Muestre este código en recepción. Cambia cada 5 minutos.</p><div class="cd" style="font-size:56px;font-weight:800;letter-spacing:.18em;text-align:center;margin:18px 0">'+(1000+Math.floor(Math.random()*9000))+'</div>'+close)});
  A('[data-toast]',e=>e.onclick=()=>toast(e.dataset.toast));
  A('[data-go]',e=>e.onclick=()=>{T=+e.dataset.go;render()});
