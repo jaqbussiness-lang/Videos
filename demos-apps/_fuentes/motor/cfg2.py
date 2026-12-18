@@ -1,0 +1,78 @@
+from cfg1 import *
+
+# ---------- HOSPEDAJE ----------
+CFG['hospedaje']=dict(name='Montaña Clara Lodge',sub='Hospedaje · Zarcero',emoji='🏡',a='#16a34a',a2='#065f46',points0=900,
+side=dict(h='La app de su <span>hospedaje</span>',p='El huésped hace check-in desde el celular, pide servicio a la habitación, reserva tours y deja su reseña. Usted ve ocupación, limpieza de cuartos y llegadas del día.',
+ li=['<b>Check-in digital</b> antes de llegar','<b>Guía del huésped</b>: wifi, horarios, mapa','<b>Pedidos a la habitación</b> y tours','<b>Estado de limpieza</b> de cada cuarto','<b>Reservas directas</b> sin comisión de Booking']),
+c=dict(notes=['Su habitación ya está lista 🛏️','Desayuno de 7 a 10 am','Tour al volcán mañana 8 am'],tabs=[
+ T('🏠','Estadía','¡Bienvenida, Valeria! 🌿',[H('Cabaña Roble · 2 noches','Check-in hoy 2 pm · Check-out mié 11 am','Hacer check-in',N,'🛏️ Su reserva','🏡','Check-in listo. Su código de puerta es 4821'),
+   rows(('📶 Wifi','MontanaClara · cafe2024'),('🍳 Desayuno','7:00 a 10:00 am'),('🔥 Fogata','6:00 pm en el jardín'),('📞 Recepción','Toque el chat')),
+   note('🌦️ Mañana: sol en la mañana, lluvia después de las 2 pm. Ideal para el tour temprano.')]),
+ T('🛎️','Pedir','Servicio a la habitación',[chips('Comida','Bebidas','Extras'),cards([('🍳','Desayuno típico','Gallo pinto, huevo, café','₡5.500'),('🍕','Pizza artesanal','Horno de leña','₡8.500'),('🍷','Vino de la casa','Copa','₡3.500'),('🧺','Toallas extra','Sin costo','₡0')],'Pedido enviado a cocina: ')]),
+ T('🗺️','Tours','Tours y experiencias',[cl([('🌋','Volcán Poás','Salida 8 am · 5 h','₡28.000',N,N,'Reservar','Reservado'),('🐴','Cabalgata','Salida 3 pm · 2 h','₡18.000',N,N,'Reservar','Reservado'),('☕','Tour de café','Salida 10 am · 2 h','₡15.000',N,N,'Reservar','Reservado'),('🌊','Cataratas','Salida 9 am · 4 h','₡22.000',N,N,'Reservar','Reservado')])]),
+ T('📅','Reservar','Volver a reservar',[book(['1 noche','2 noches','3 noches','Semana'],(),['Cabaña Roble','Cabaña Ciprés','Suite Vista'],'Habitación',cta='Ver disponibilidad y reservar',ok='¡Reserva hecha directo con el hotel, sin comisiones!')]),
+ T('⭐','Puntos','Club Montaña Clara',[points('HUÉSPED FRECUENTE','Una estadía más y sube a Nivel Volcán',70,[('🍷','Botella de vino',500),('🍳','Desayuno gratis',350),('🛏️','Noche gratis',2500)],'Gane puntos cada vez que se hospeda o reserva tours. Canjéelos por premios.')])]),
+n=dict(notes=['Cabaña Ciprés: falta limpieza','3 llegadas hoy','Reserva directa nueva (sin comisión)'],live=[('🛎️','Pedido: Desayuno típico × 2 · Cabaña Roble'),('📅','Reserva directa: 2 noches · 20-22 dic'),('🧹','Cabaña Ciprés: limpieza terminada')],tabs=[
+ T('📊','Hoy','Resumen de hoy',[stats(('Ocupación','86%','6 de 7'),('Llegadas','3',None),('Salidas','2',None),('Ventas extra','₡64.500','pedidos y tours')),
+   h('Llegadas de hoy'),cl([('🧳','Valeria M.','Cabaña Roble · 2 noches','2:00 pm','Check-in hecho','ok'),('🧳','Familia Arias','Suite Vista · 3 noches','4:00 pm','Pendiente','wa'),('🧳','John & Kate','Cabaña Ciprés · 1 noche','6:00 pm','Pendiente','wa')])]),
+ T('🛏️','Cuartos','Estado de cuartos',[cl([('🟢','Cabaña Roble','Lista · ocupada',N,'Lista','ok'),('🟡','Cabaña Ciprés','Falta limpieza',N,'Limpiar','wa','Marcar limpia','Limpia'),('🟢','Suite Vista','Lista para llegada',N,'Lista','ok'),('🔴','Cabaña Pino','Mantenimiento: ducha',N,'Bloqueada','no','Reportar arreglo','Arreglada')])]),
+ T('🛎️','Pedidos','Pedidos de huéspedes',[cl([('🍳','Desayuno × 2','Cabaña Roble · 8:10 am','₡11.000','Nuevo','in','Aceptar','En camino'),('🍷','Copa de vino × 2','Suite Vista · 7:40 pm','₡7.000','Entregado','ok'),('🌋','Tour Volcán × 2','Mañana 8 am','₡56.000','Confirmado','ok')])]),
+ T('📅','Calendario','Reservas de la semana',[bars('Ocupación por día (%)',[['Lun',71],['Mar',86],['Mié',57],['Jue',71],['Vie',100],['Sáb',100],['Dom',86]]),note('💡 El 62% de las reservas de este mes fueron <b>directas</b>: ₡180.000 que no se fueron en comisiones.')]),
+ T('💰','Caja','Ingresos',[stats(('Dic hasta hoy','₡4.120.000','+22%'),('Directas','62%','sin comisión'),('Tours y extras','₡610.000',None),('Reseñas','4,9 ⭐','38 nuevas')),bars('Ingresos por mes (miles)',[['Jul',2900],['Ago',3100],['Sep',2400],['Oct',2600],['Nov',3300],['Dic',4120]])],True)]))
+
+# ---------- TALLER ----------
+CFG['taller']=dict(name='Taller Torque',sub='Taller mecánico · Palmares',emoji='🔧',a='#eab308',a2='#1e293b',points0=520,
+side=dict(h='La app de su <span>taller mecánico</span>',p='El cliente ve en qué va su carro, aprueba reparaciones con fotos y paga sin llamar diez veces. Usted ve los carros en cada etapa, repuestos y quién toca mantenimiento.',
+ li=['<b>Estado del carro</b> en vivo, con fotos','<b>Aprobar cotizaciones</b> con un toque','<b>Historial</b> de cada vehículo','<b>Recordatorio</b> de cambio de aceite y marchamo','<b>Tablero de carros</b> por mecánico']),
+c=dict(notes=['Su carro está en reparación','Nueva cotización para aprobar'],tabs=[
+ T('🚗','Mi carro','Toyota Hilux · BTR-482',[H('En reparación: frenos delanteros','Lo tenemos listo hoy a las 4 pm.','Ver avance',1,'🔧 Estado de hoy','🚗'),
+   stats(('Kilometraje','128.400 km',None),('Próximo aceite','131.000 km','faltan 2.600'),('Marchamo','Al día',None),('RTV','Vence en marzo',None))]),
+ T('📍','Avance','Avance de su carro',[tl([('8:10 am','Recibido','Revisión de entrada con fotos','done'),('9:30 am','Diagnóstico','Pastillas y discos gastados','done'),('10:05 am','Aprobado por usted','Cotización ₡86.000','done'),('Ahora','Reparando','Mecánico: Don Rafa','now'),('4:00 pm','Listo para recoger','Le avisamos por WhatsApp','')]),
+   note('📸 El mecánico subió 3 fotos de las piezas viejas.')]),
+ T('📄','Cotización','Cotizaciones',[cl([('🛞','Pastillas delanteras','Repuesto original','₡38.000'),('💿','Rectificar discos','Mano de obra','₡28.000'),('🧰','Mano de obra','1,5 h','₡20.000')]),rows(('Total','₡86.000')),
+   cl([('🔋','Batería (recomendado)','Le queda poca vida','₡62.000','Opcional','wa','Aprobar','Aprobado')])]),
+ T('📅','Citas','Sacar cita',[book(['7:30','9:00','10:30','1:00','2:30'],(0,),['Cambio de aceite','Frenos','Revisión pre-RTV','Alineado','Diagnóstico'],'Servicio',ok='Cita lista. Traiga el carro a esa hora y le avisamos el avance')]),
+ T('⭐','Puntos','Club Torque',[points('CLIENTE TORQUE','Le faltan 280 puntos para un lavado completo',65,[('🧽','Lavado completo',800),('🛢️','Revisión de líquidos',300),('🔍','Revisión pre-RTV',1200)])])]),
+n=dict(notes=['3 carros listos para entregar','Repuesto de Hilux llegó'],live=[('✅','Cliente aprobó cotización: ₡86.000 · Hilux'),('📅','Cita nueva: Cambio de aceite · mañana 7:30'),('📦','Llegó repuesto: filtro de aire Corolla')],tabs=[
+ T('🚗','Tablero','Carros en el taller',[chips('Todos','Esperando aprobación','Reparando','Listos'),cl([('🚙','Hilux BTR-482','Frenos · Don Rafa','₡86.000','Reparando','in'),('🚗','Corolla 345-221','Esperando repuesto','₡54.000','Esperando','wa'),('🚐','Hiace CL-2201','Aceite + filtros','₡42.000','Listo','ok','Avisar al cliente','Avisado'),('🚗','Yaris 902-114','Diagnóstico','—','Por cotizar','no','Mandar cotización','Enviada')])]),
+ T('🧑‍🔧','Mecánicos','Mecánicos',[cl([('🧑‍🔧','Don Rafa','2 carros','6,5 h','Ocupado','wa'),('🧑‍🔧','Jeison','1 carro','3 h','Disponible','ok'),('🧑‍🔧','Mauricio','3 carros','8 h','Lleno','no')])]),
+ T('📦','Repuestos','Repuestos',[prog([('Aceite 5W-30',6,40,'l'),('Filtros de aceite',14,30,'u'),('Pastillas de freno',4,16,'jgos'),('Refrigerante',10,20,'l')],'Pedir al proveedor','Pedido armado')]),
+ T('📞','Recordar','Toca mantenimiento',[note('Clientes que <b>ya les toca cambio de aceite</b> según su kilometraje.'),cl([('🛢️','Andrés Q. · Rav4','Último cambio hace 6 meses',N,N,N,'Avisar','Enviado'),('🛢️','Lucía M. · Tucson','Hace 5 meses',N,N,N,'Avisar','Enviado'),('🛢️','Pedro S. · Frontier','Hace 7 meses',N,N,N,'Avisar','Enviado')])]),
+ T('💰','Caja','Caja',[stats(('Facturado hoy','₡412.000','+15%'),('Carros entregados','6',None),('Por cobrar','₡128.000',None),('Cotizaciones aprob.','82%',None)),bars('Trabajos más comunes',[['Aceite',42],['Frenos',18],['Suspens.',9],['Eléctr.',7],['Pre-RTV',14]])],True)]))
+
+# ---------- VETERINARIA ----------
+CFG['veterinaria']=dict(name='Vet Patitas',sub='Veterinaria · Palmares',emoji='🐾',a='#14b8a6',a2='#6d28d9',points0=560,
+side=dict(h='La app de su <span>veterinaria</span>',p='Los dueños tienen el carné de vacunas en el celular, sacan cita, piden comida y reciben recordatorios. Usted ve la agenda, las mascotas internadas y quién debe vacuna.',
+ li=['<b>Carné de vacunas</b> digital','<b>Recordatorio</b> de vacunas y desparasitación','<b>Citas</b> y grooming','<b>Tienda</b> de comida con entrega','<b>Pacientes internados</b> con avance para el dueño']),
+c=dict(notes=['A Max le toca la vacuna triple el 20 dic','Su pedido de comida va en camino'],tabs=[
+ T('🐶','Mis mascotas','Max 🐶',[H('Vacuna triple: 20 de diciembre','Le apartamos espacio cuando guste.','Sacar cita',1,'💉 Recordatorio','🐕'),
+   stats(('Edad','3 años',None),('Peso','24,6 kg','+0,4'),('Desparasitado','Oct','toca en ene'),('Raza','Labrador',None)),
+   cl([('🐱','Luna','Gata · 2 años','Al día','Vacunas OK','ok')])]),
+ T('📅','Citas','Sacar cita',[book(['8:00','9:00','10:00','11:00','2:00','3:00','4:00','5:00'],(1,5),['Consulta','Vacuna','Baño y corte','Desparasitar','Emergencia'],'Motivo',['Max','Luna'],'Mascota')]),
+ T('💉','Carné','Carné de vacunas · Max',[tl([('Dic 2025','Triple (DHPP)','Dr. Jiménez','done'),('Dic 2025','Antirrábica','Dr. Jiménez','done'),('Oct 2026','Desparasitación','Dra. Soto','done'),('20 dic 2026','Triple (DHPP)','Pendiente','now'),('Ene 2027','Desparasitación','Pendiente','')]),btn('Compartir carné por WhatsApp','Carné enviado')]),
+ T('🛒','Tienda','Tienda',[chips('Perro','Gato','Juguetes','Higiene'),cards([('🦴','Dog Chow 15 kg','Adulto grande','₡32.000'),('🐟','Whiskas 3 kg','Gato adulto','₡12.500'),('🧸','Juguete de cuerda','Resistente','₡4.500'),('🧴','Shampoo antipulgas','500 ml','₡6.800')],'Al carrito: ')]),
+ T('⭐','Puntos','Club Patitas',[points('AMIGO PATITAS','Le faltan 240 puntos para un baño gratis',70,[('🦴','Premios para perro',250),('🛁','Baño gratis',800),('💉','Desparasitación gratis',1000)])])]),
+n=dict(notes=['9 mascotas deben vacuna este mes','Rocky (internado): revisar a las 3 pm'],live=[('📅','Cita nueva: Vacuna · Luna · 3:00 pm'),('🛒','Pedido de tienda: Dog Chow 15 kg (entrega)'),('🚨','Emergencia entrante: perro con vómito')],tabs=[
+ T('📅','Agenda','Agenda de hoy',[tl([('8:00','Max (Labrador)','Consulta · Dr. Jiménez','done'),('9:00','Mishi (gata)','Vacuna · Dra. Soto','done'),('10:00','Rocky','Revisión internado','now'),('11:00','Toby','Baño y corte',''),('2:00','Luna','Vacuna','')])]),
+ T('🏥','Internados','Pacientes internados',[cl([('🐕','Rocky · Pastor','Gastroenteritis · día 2','Estable','Mejorando','ok','Mandar foto al dueño','Foto enviada'),('🐈','Simba · Gato','Post cirugía','Observación','Vigilar','wa','Mandar foto al dueño','Foto enviada')]),check('Rocky · tareas de hoy',['Suero 8 am','Medicina 12 md','Comida blanda 3 pm','Medicina 8 pm'],2)]),
+ T('💉','Vacunas','Toca vacunar',[note('<b>9 mascotas</b> deben vacuna este mes. Avisar llena la agenda.'),cl([('🐶','Max · Andrea V.','Triple · 20 dic',N,N,N,'Avisar','Enviado'),('🐱','Nala · Jorge P.','Antirrábica · 22 dic',N,N,N,'Avisar','Enviado'),('🐶','Coco · Fam. Rojas','Triple · vencida',N,'Vencida','no','Avisar','Enviado')]),btn('Avisar a los 9','Recordatorios listos para mandar')]),
+ T('📦','Inventario','Inventario',[prog([('Vacuna triple',3,20,'dosis'),('Antirrábica',11,20,'dosis'),('Dog Chow 15 kg',5,12,'sacos'),('Antipulgas',18,30,'u')],'Pedir al proveedor','Pedido armado')]),
+ T('💰','Caja','Caja',[stats(('Vendido hoy','₡318.000','+12%'),('Consultas','14',None),('Tienda','₡96.000',None),('Grooming','₡54.000',None)),bars('Ingresos por área',[['Consulta',38],['Vacunas',22],['Tienda',27],['Grooming',13]])],True)]))
+
+# ---------- CAFETERÍA / PANADERÍA ----------
+CFG['cafeteria']=dict(name='Café Trigal',sub='Cafetería y panadería · Palmares',emoji='☕',a='#b45309',a2='#3f2a1d',points0=870,
+side=dict(h='La app de su <span>cafetería o panadería</span>',p='Los clientes piden y pagan antes de llegar, encargan queques y ganan puntos. Usted ve los pedidos en vivo, los encargos de la semana y qué hornear según lo que se vende.',
+ li=['<b>Pedir y recoger</b> sin hacer fila','<b>Encargos de queques</b> con fecha y dedicatoria','<b>Club de puntos</b>: el café gratis los hace volver','<b>Pedidos en vivo</b> para la barra','<b>Qué hornear mañana</b> según ventas']),
+c=dict(notes=['Su pedido está listo para recoger ☕','Le faltan 2 cafés para uno gratis'],tabs=[
+ T('☕','Pedir','Buenos días, Sofía ☕',[H('2x1 en capuchinos de 2 a 4 pm','Solo pidiendo por la app.',None,None,'🔥 Hoy','☕'),chips('Café','Panadería','Desayunos','Bebidas frías'),
+   cards([('☕','Capuchino','Grande','₡2.200'),('🥐','Croissant','Mantequilla','₡1.500'),('🍰','Tres leches','Porción','₡2.500'),('🥪','Sándwich','Jamón y queso','₡2.900'),('🧋','Frappé moka','Grande','₡2.800'),('🍞','Pan casero','Bolsa de 6','₡1.800')])]),
+ T('🎂','Encargos','Encargar queque',[book(['8:00','10:00','12:00','2:00','4:00','6:00'],(1,),['Tres leches','Chocolate','Zanahoria','Selva negra'],'Sabor',['10 porciones','20 porciones','30 porciones'],'Tamaño',cta='Encargar',ok='Encargo listo. Le confirmamos por WhatsApp con la foto de la dedicatoria')]),
+ T('🧾','Mi pedido','Mi pedido',[tl([('7:41','Pedido recibido','Capuchino + croissant','done'),('7:43','Preparando','Barista: Melany','done'),('Ahora','Listo para recoger','En la barra, a su nombre','now')]),note('💳 Pagado con SINPE · ₡3.700')]),
+ T('⭐','Puntos','Club Trigal',[points('CAFETERO FIEL','2 cafés más y el siguiente es gratis',80,[('☕','Café gratis',400),('🥐','Croissant gratis',300),('🎂','Porción de queque',500)])]),
+ T('📍','Local','Nuestro local',[rows(('Horario','6:30 am a 8:00 pm'),('Dirección','50 m norte del parque'),('Wifi','Sí, gratis'),('Parqueo','2 espacios')),btn('Cómo llegar (Waze)','Abriendo Waze')])]),
+n=dict(notes=['4 encargos de queque esta semana','Croissant se agota antes de las 10 am'],live=[('☕','Pedido app: 2 capuchinos + tres leches · Sofía'),('🎂','Encargo nuevo: tres leches 20 porciones · sáb'),('💳','Pago SINPE ₡5.400')],tabs=[
+ T('🧾','Pedidos','Pedidos en vivo',[chips('Nuevos','Preparando','Listos'),cl([('📱','#214 · Sofía','Capuchino, croissant','₡3.700','Nuevo','in','Preparar','Preparando'),('📱','#213 · Daniel','Frappé moka × 2','₡5.600','Preparando','wa','Marcar listo','Listo'),('🪑','Mesa 3','Desayuno típico × 2','₡9.800','Listo','ok')])]),
+ T('🎂','Encargos','Encargos de la semana',[cl([('🎂','Tres leches 20 p.','Sáb 10 am · “Feliz cumple Ana”','₡24.000','Adelanto pagado','ok'),('🍫','Chocolate 10 p.','Vie 4 pm','₡14.000','Falta adelanto','wa','Cobrar adelanto','Cobro enviado'),('🥕','Zanahoria 30 p.','Dom 12 md · Bautizo','₡36.000','Confirmado','ok')])]),
+ T('🥐','Hornear','Qué hornear mañana',[note('Según lo vendido los últimos 7 días:'),prog([('Croissant: hornear 60',58,60,'vendidos/día'),('Pan casero: hornear 40',31,40,'vendidos/día'),('Tres leches: hornear 3',2,3,'queques/día'),('Empanadas: hornear 30',12,30,'vendidas/día')]),btn('Pasar lista al horno','Lista enviada a la panadería')]),
+ T('✅','Cierre','Cierre del día',[check('Antes de cerrar',['Limpiar máquina de café','Guardar pan sobrante para descuento','Contar caja','Revisar encargos de mañana','Apagar hornos'],2)]),
+ T('💰','Caja','Ventas',[stats(('Vendido hoy','₡287.400','+16%'),('Pedidos app','46','34%'),('Encargos','₡74.000',None),('Ticket promedio','₡3.200',None)),bars('Ventas por hora',[['7am',42],['9am',38],['11am',20],['1pm',26],['3pm',34],['5pm',30],['7pm',12]])],True)]))
