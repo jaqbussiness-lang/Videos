@@ -10,7 +10,7 @@ ini_set('display_errors', '0');
 
 function sal(array $o, int $c = 200): never { http_response_code($c); echo json_encode($o, JSON_UNESCAPED_UNICODE); exit; }
 function mal(string $e, array $x = [], int $c = 200): never { sal(['error' => $e] + $x, $c); }
-set_exception_handler(function ($e) { error_log('gymfit: ' . $e->getMessage()); if (!headers_sent()) mal('Algo falló. Pruebe otra vez', [], 500); });
+set_exception_handler(function ($e) { error_log('gymfit: ' . $e->getMessage()); if (!headers_sent()) mal('Algo falló. Pruebe otra vez', ['cod' => $e->getLine()], 500); });
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') mal('Solo POST', [], 405);
 if (!str_starts_with($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) mal('Formato', [], 415);
@@ -32,8 +32,9 @@ function carpeta(): string {
 }
 $dir = carpeta();
 $pf = "$dir/pimienta.php";
-if (!is_file($pf)) { $t = "$pf." . bin2hex(random_bytes(4)); file_put_contents($t, "<?php return '" . bin2hex(random_bytes(32)) . "';"); @chmod($t, 0600); if (!@link($t, $pf)) { if (!is_file($pf)) rename($t, $pf); } if (is_file($t)) unlink($t); }
+if (!is_file($pf) && ($fh = @fopen($pf, 'x'))) { fwrite($fh, "<?php return '" . bin2hex(random_bytes(32)) . "';"); fclose($fh); @chmod($pf, 0600); }
 define('PIM', require $pf);
+if (!is_string(PIM) || strlen(PIM) !== 64) mal('Algo falló. Pruebe otra vez', [], 500);
 /* el nombre lleva parte de la pimienta: aunque la carpeta quedara visible, no se adivina */
 $db = new PDO("sqlite:$dir/g-" . substr(hash('sha256', PIM . 'db'), 0, 24) . '.sqlite', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_TIMEOUT => 5]);
 $db->exec('CREATE TABLE IF NOT EXISTS sala(id INTEGER PRIMARY KEY, llave TEXT UNIQUE, reg TEXT UNIQUE, uso INTEGER);
