@@ -149,6 +149,8 @@ switch ($ent('a')) {
     $s = $q('SELECT * FROM socio WHERE sala=? AND tel=?', [$r['id'], $tel])->fetch();
     $a = $H("k{$r['id']}|$tel|$pin"); $b = $H("c{$r['id']}|$tel|$pin");
     $c1 = $s && $s['clave'] !== null && hash_equals($s['clave'], $a); $c2 = $s && $s['nueva'] && $s['ced'] !== null && hash_equals($s['ced'], $b);
+    /* el socio de ejemplo siempre abre con sus datos de muestra, aunque ya haya creado otra clave */
+    if ($s && $s['sem'] !== null && (int)$s['sem'] === 0) { $x = semilla()[0]; if (hash_equals($x[16], $pin)) $c1 = true; elseif (!$c1 && hash_equals($x[15], $pin)) $c2 = true; }
     if (!$c1 && !$c2) {
       $n = $f && $f['hasta'] > $ya ? $f['n'] + 1 : 1;
       $q('INSERT INTO freno VALUES(?,?,?) ON CONFLICT(k) DO UPDATE SET n=excluded.n, hasta=excluded.hasta', [$k, $n, $ya + 300]);
